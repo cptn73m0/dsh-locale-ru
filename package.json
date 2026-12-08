@@ -1,8 +1,8 @@
 {
     "name":  "dsh-locale-ru",
-    "version":  "0.2.0",
+    "version":  "0.2.1",
     "private":  true,
-    "description":  "Cleanup tool for the legacy Russian language pack of DeepSeek Harness (DSH 0.2.2+ ships Russian officially)",
+    "description":  "Russian language pack for DeepSeek Harness: fills only the namespaces the running build leaves untranslated",
     "type":  "module",
     "main":  "lib/index.js",
     "exports":  {

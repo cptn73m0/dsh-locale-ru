@@ -1,15 +1,19 @@
-﻿; Inno Setup script for the Russian language pack installer.
+﻿; Inno Setup script for the Russian language pack (0.2.x, gap-filling build).
+;
+; The pack fills only the translation gaps the running DeepSeek Harness build
+; leaves; DSH 0.2.2+ already ships Russian for most client surfaces.
 ;
 ; Build:
-;   ISCC.exe /DMyAppVersion=0.1.0 installer\installer.iss
+;   ISCC.exe /DMyAppVersion=0.2.1 installer\installer.iss
 ;
-; Expects the staged payload in ..\payload (see .github/workflows/release.yml).
+; Expects the staged payload in ..\payload (see .github/workflows/release.yml),
+; including install-offline.ps1 with its -Action switch.
 
 #define MyAppName "Русская локализация DeepSeek Harness"
 #define MyAppPublisher "dsh-locale-ru"
 #define MyAppURL "https://github.com/cptn73m0/dsh-locale-ru"
 #ifndef MyAppVersion
-  #define MyAppVersion "0.1.0"
+  #define MyAppVersion "0.2.1"
 #endif
 
 [Setup]
@@ -47,10 +51,10 @@ Source: "..\payload\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs cr
 Name: "{group}\Удалить русскую локализацию"; Filename: "{uninstallexe}"
 
 [Run]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install-offline.ps1"" -PackDir ""{app}"" -ProfileDir ""{code:GetProfileDir}"" -Quiet"; Flags: runhidden waituntilterminated; StatusMsg: "Включаю русскую локализацию..."; Check: ProfileExists
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install-offline.ps1"" -PackDir ""{app}"" -ProfileDir ""{code:GetProfileDir}"" -Action ""Install"" -Quiet"; Flags: runhidden waituntilterminated; StatusMsg: "Включаю русскую локализацию..."; Check: ProfileExists
 
 [UninstallRun]
-Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\uninstall-offline.ps1"" -ProfileDir ""{code:GetProfileDir}"" -Quiet"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveRussianLocale"
+Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install-offline.ps1"" -ProfileDir ""{code:GetProfileDir}"" -Action ""Uninstall"" -Quiet"; Flags: runhidden waituntilterminated; RunOnceId: "RemoveRussianLocale"
 
 [Code]
 function GetProfileDir(Param: String): String;
